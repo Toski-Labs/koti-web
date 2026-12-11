@@ -1,7 +1,7 @@
 # Site do Koti — plano de desenvolvimento
 
 Fonte da verdade visual: canvas "Koti · Design", página "Site · koti.toski-labs.com.br" (quadros Home claro/celular/escuro/EN, 404, Suporte e Privacidade PT/EN).
-Stack: Astro 7 + TypeScript (strict) + Tailwind 4 (`@tailwindcss/vite`) + `@toski-labs/ds` 0.5.3 com o tema Koti (Ameixa).
+Stack: Astro 7 + TypeScript (strict) + Tailwind 4 (`@tailwindcss/vite`) + `@toski-labs/ds` 0.12.0 com o tema Koti (Ameixa).
 Hospedagem: Firebase Hosting, projeto `toski-labs` (Plano Spark), site `koti-toskilabs` (`https://koti-toskilabs.web.app`, criado em 10 out 2026), com o endereço final `koti.toski-labs.com.br`.
 Regra: tudo gratuito. Site estático, sem cookies, sem Google Analytics. JavaScript no navegador só para: tema e idioma (menu de configurações) e, no Suporte, o menu do e-mail e o botão de copiar.
 Modelos seguidos: `toski-labs-web` (estrutura, i18n, layout, acessibilidade) e `pawta-web` (CSP, checagens automáticas, imagens OG geradas por script, JSON-LD).
@@ -19,7 +19,7 @@ Modelos seguidos: `toski-labs-web` (estrutura, i18n, layout, acessibilidade) e `
 - Preços: "Em breve" / "Soon" até o lançamento na App Store (a Home não tem `offers` no JSON-LD).
 - Textos de SEO da Home (aprovados): ver "Textos alterados em relação ao canvas" abaixo.
 - `@id` da Organization: `https://toski-labs.web.app/#toski-labs` (o mesmo do toski-labs-web). O pawta-web usa outro (`https://toski-labs.com.br/#organization`): os dois sites já divergem; alinhar quando a Toski Labs tiver domínio próprio.
-- Tokens que o DS 0.5.3 ainda não exporta para a web, criados como variáveis locais em `src/styles/global.css` (bloco `TODO(ds)`): cartão "agora" do celular, moldura do celular, destaque do rodapé, selos Lista/Tarefa/Conta e avatar ameixa-claro. Pedir ao DS e apagar o bloco quando sair.
+- Tokens do cartão "agora" do celular (`feature-card`), da moldura do celular (`phone-bezel`), do destaque do rodapé (`footer-accent`), dos selos Lista/Tarefa/Conta (`tag-list`, `tag-chore`, `tag-bill` e os `-bg`) e do avatar de quem mora na casa (`bg-member-ameixa-claro`) vêm do DS desde a 0.12.0 (10 dez 2026); o bloco `TODO(ds)` do `global.css` saiu.
 
 ## Textos alterados em relação ao canvas (atualizar o canvas)
 | Onde | Agora (PT · EN) |
@@ -90,5 +90,4 @@ Home (hero com celular, 6 recursos, destaque do mercado, "Sem iPhone", planos, d
 7. **ID da App Store:** preencher `APP_STORE_ID` em `src/data/app.ts` (liga o Smart App Banner) e trocar o "Em breve na App Store" da Home por um link.
 8. Preços: trocar "Em breve" quando a monetização for definida; só então adicionar `offers` no `MobileApplication`.
 9. Atualizar o canvas com os textos da tabela "Textos alterados em relação ao canvas".
-10. Pedir ao DS os tokens do bloco `TODO(ds)` e apagá-lo.
-11. Revisão jurídica da Política e confirmar a rede de anúncios (o texto diz que o Koti não mostra anúncios).
+10. Revisão jurídica da Política e confirmar a rede de anúncios (o texto diz que o Koti não mostra anúncios).
